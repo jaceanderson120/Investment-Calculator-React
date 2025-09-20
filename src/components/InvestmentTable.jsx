@@ -1,0 +1,35 @@
+import { formatter } from "../util/investment";
+
+export default function InvestmentTable({ investmentData }) {
+  let totalInterest = 0;
+
+  return (
+    <section>
+      <table id="result">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Investment Value</th>
+            <th>Interest (Year)</th>
+            <th>Total Interest</th>
+            <th>Invested Capital</th>
+          </tr>
+        </thead>
+        <tbody>
+          {investmentData.map((data) => {
+            totalInterest += data.interest;
+            return (
+              <tr>
+                <td>{formatter.format(data.year)}</td>
+                <td>{formatter.format(data.valueEndOfYear)}</td>
+                <td>{formatter.format(data.interest)}</td>
+                <td>{formatter.format(totalInterest)}</td>
+                <td>{formatter.format(data.valueEndOfYear - totalInterest)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+  );
+}

@@ -1,4 +1,6 @@
 import UserInputs from "./components/UserInputs";
+import InvestmentTable from "./components/InvestmentTable";
+import { calculateInvestmentResults, formatter } from "./util/investment";
 
 import { useState } from "react";
 
@@ -10,6 +12,8 @@ function App() {
     expectedReturn: 6,
   });
 
+  let investmentResults = calculateInvestmentResults(userInputs);
+
   function handleChange(newValue, key) {
     setUserInputs((prevInputs) => {
       return { ...prevInputs, [key]: newValue };
@@ -17,10 +21,13 @@ function App() {
   }
 
   return (
-    <UserInputs
-      userInputs={userInputs}
-      handleChange={handleChange}
-    ></UserInputs>
+    <>
+      <UserInputs
+        userInputs={userInputs}
+        handleChange={handleChange}
+      ></UserInputs>
+      <InvestmentTable investmentData={investmentResults}></InvestmentTable>
+    </>
   );
 }
 

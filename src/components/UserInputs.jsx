@@ -20,7 +20,7 @@ export default function UserInputs({
             type="number"
             value={userInputs.initialInvestment}
             onChange={(event) =>
-              handleChange(event.target.value, "initialInvestment")
+              handleChange(+event.target.value, "initialInvestment")
             }
           ></input>
         </p>
@@ -31,7 +31,7 @@ export default function UserInputs({
             type="number"
             value={userInputs.annualInvestment}
             onChange={(event) =>
-              handleChange(event.target.value, "annualInvestment")
+              handleChange(+event.target.value, "annualInvestment")
             }
           ></input>
         </p>
@@ -44,7 +44,7 @@ export default function UserInputs({
             type="number"
             value={userInputs.expectedReturn}
             onChange={(event) =>
-              handleChange(event.target.value, "expectedReturn")
+              handleChange(+event.target.value, "expectedReturn")
             }
           ></input>
         </p>
@@ -54,7 +54,7 @@ export default function UserInputs({
             id="duration"
             type="number"
             value={userInputs.duration}
-            onChange={(event) => handleChange(event.target.value, "duration")}
+            onChange={(event) => handleChange(+event.target.value, "duration")}
           ></input>
         </p>
       </div>
