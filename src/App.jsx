@@ -20,13 +20,20 @@ function App() {
     });
   }
 
+  const isValid = userInputs.duration >= 1;
+
   return (
     <>
       <UserInputs
         userInputs={userInputs}
         handleChange={handleChange}
       ></UserInputs>
-      <InvestmentTable investmentData={investmentResults}></InvestmentTable>
+      {!isValid && (
+        <p className="center">Please enter a duration greater than 0.</p>
+      )}
+      {isValid && (
+        <InvestmentTable investmentData={investmentResults}></InvestmentTable>
+      )}
     </>
   );
 }

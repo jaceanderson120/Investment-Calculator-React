@@ -19,7 +19,7 @@ export default function InvestmentTable({ investmentData }) {
           {investmentData.map((data) => {
             totalInterest += data.interest;
             return (
-              <tr>
+              <tr key={data.year}>
                 <td>{formatter.format(data.year)}</td>
                 <td>{formatter.format(data.valueEndOfYear)}</td>
                 <td>{formatter.format(data.interest)}</td>
